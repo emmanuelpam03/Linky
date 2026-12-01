@@ -1,72 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Linky — Real-Time Messaging App
 
-## Getting Started
+Linky is a messaging app I built to learn how real-time communication works beyond a basic chat interface. It brings together WebSockets, authentication, database-backed conversations, and voice/video calls.
 
-First, run the development server:
+## Features
+- Direct and group conversations with live messaging
+- Online presence and typing indicators
+- Unread counts, message editing, search, pinned messages, and mentions
+- Friend requests, in-app alerts, and media uploads
+- Direct calls and small-group calls using WebRTC
 
+## Tech stack
+Next.js, React, TypeScript, Tailwind CSS, Better Auth, Prisma, PostgreSQL/Neon, WebSockets (`ws`), WebRTC, and ImageKit.
+
+## Run locally
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/emmanuelpam03/Linky.git
+cd Linky
+pnpm install
+cp .env.example .env
 ```
+Set your own database, authentication, SMTP, image upload, and WebSocket values in `.env`. Never commit secrets.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-## Local WebSocket development
-
-Run the Next.js app and WebSocket server in separate terminals:
-
-```bash
-pnpm dev
-pnpm dev:ws
-```
-
-The local environment should set `NEXT_PUBLIC_WS_URL="ws://localhost:3001"` and
-`WS_PORT=3001`. In an open conversation, the header shows `Live` when the
-authenticated WebSocket connection is ready. Direct and group conversations
-deliver new messages, show typing indicators, and display presence for members
-currently connected to that conversation.
-
-## Messaging features
-
-Apply database changes before starting the app:
-
+Apply database migrations:
 ```bash
 pnpm exec prisma migrate deploy
 ```
 
-Chats include unread counts, message editing, history search, pinned messages,
-and `@username` mentions. Friend requests, mentions, and call invitations
-appear in the in-app Alerts page. Use a message's context menu to edit or pin it.
+Start the web app and WebSocket server in **two separate terminals**:
+```bash
+pnpm dev
+```
+```bash
+pnpm dev:ws
+```
+The web app runs at **http://localhost:3000**. The example WebSocket server uses port **3001**.
 
-Direct voice and video calls are available between friends; group calls use
-peer-to-peer WebRTC mesh and support up to six participants. Browsers must allow
-microphone/camera access. STUN is configured by default; networks that block
-direct connections may require a TURN service. Start a call from the phone or
-video icon at the right of the conversation header; microphone, camera, and end
-call controls stay there during the call.
-Set the server-only `TURN_URL`, `TURN_USERNAME`, and `TURN_CREDENTIAL` values
-from `.env.example` when one is available.
+## Calls
+Voice and video calls require browser microphone/camera permission. The app uses WebRTC peer-to-peer connections; some networks may require a TURN relay. The documented group-call mesh supports up to six participants.
+
+## What I learned
+Linky helped me understand persistent connections, synchronising messages between users, presence updates, and how real-time features interact with stored data.
+
+[Source code](https://github.com/emmanuelpam03/Linky) · [Portfolio](https://emmanuelpam.work)
